@@ -1,0 +1,16 @@
+<div class="todos-page">
+  <header class="page-header">
+    <div class="header-content">
+      <h1>✓ My Tasks</h1>
+      <div class="user-info">
+        <span class="user-email">{{ userEmail }}</span>
+        <button (click)="onLogout()" class="btn-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <app-add-todo></app-add-todo>
+    <app-todo-list></app-todo-list>
+  </main>
+</div>

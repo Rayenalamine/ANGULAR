@@ -1,0 +1,39 @@
+<div class="todo-list-container">
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-label">Total:</span>
+      <span class="stat-value">{{ getStats().total }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Active:</span>
+      <span class="stat-value active">{{ getStats().active }}</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Completed:</span>
+      <span class="stat-value completed">{{ getStats().completed }}</span>
+    </div>
+  </div>
+
+  <app-filter-bar
+    (filterChange)="onFilterChange($event)"
+    (searchChange)="onSearchChange($event)"
+    (sortChange)="onSortChange($event)"
+  ></app-filter-bar>
+
+  <div class="todos-wrapper">
+    <div *ngIf="filteredTodos.length === 0" class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3>No tasks found</h3>
+      <p *ngIf="searchTerm">Try adjusting your search or filters</p>
+      <p *ngIf="!searchTerm && currentFilter === 'all'">Add your first task to get started!</p>
+    </div>
+
+    <app-todo-item
+      *ngFor="let todo of filteredTodos"
+      [todo]="todo"
+      (toggleComplete)="onToggleComplete($event)"
+      (deleteTodo)="onDeleteTodo($event)"
+      (updateTodo)="onUpdateTodo($event)"
+    ></app-todo-item>
+  </div>
+</div>
